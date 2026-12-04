@@ -12,4 +12,6 @@ consumers:
   - repo: duynhlab/homelab
     path: kubernetes/infra/configs/databases/clusters/product-db/instance.yaml
   - repo: duynhlab/homelab
+    path: kubernetes/infra/configs/databases/clusters/product-db-replica/instance.yaml
+  - repo: duynhlab/homelab
     path: kubernetes/infra/configs/databases/clusters/platform-db/instance.yaml

@@ -1,5 +1,13 @@
 # pg-stat-ch changelog
 
+## 0.2.2 — 2026-12-04
+
+- pg_stat_ch v0.4.3: crash and memory-safety fixes. Capturing a PostgreSQL
+  error no longer crashes the backend, the queue lock is cleaned up and sizes
+  are checked, allocations larger than `MaxAllocHugeSize` no longer longjmp out
+  of the client, and stray NULs are stripped from exported strings. GUCs and
+  the extension SQL (0.4) are unchanged.
+
 ## 0.2.1 — 2026-11-12
 
 - pg_stat_ch v0.4.2: internal changes only. The worker appends events straight
