@@ -10,6 +10,8 @@ This repository contains platform-built OCI images. Each image is independently 
 
 All images live under `images/<image>/`. Each image directory is self-contained and should keep its own `image.yaml`, `Dockerfile`, `README.md`, `CHANGELOG.md`, and any build files.
 
+An image with `builder: apko` in `image.yaml` has an `apko.yaml` and an `apko.lock.json` in place of the `Dockerfile`. Run `make lock IMAGE=<image>` after every change to `apko.yaml` and commit both files. The apko and Grype releases are pinned in the root `Makefile`; bump the version and its checksum together.
+
 ## Feature Implementation Workflow
 
 Most agent tasks in this repository are image changes. For these tasks:
@@ -25,7 +27,7 @@ Ask the user for clarification only when the intended image, behavior, or compat
 
 ## Add an image
 
-1. Create `images/<image>/` with `image.yaml`, `Dockerfile`, `README.md`, and `CHANGELOG.md`. Keep `name` equal to the directory.
+1. Create `images/<image>/` with `image.yaml`, `Dockerfile` (or `apko.yaml` and `apko.lock.json` for `builder: apko`), `README.md`, and `CHANGELOG.md`. Keep `name` equal to the directory.
 2. Run `make lint && make digest IMAGE=<image>`; set `reproducible: true` only if two clean builds give the same digest.
 3. Open a pull request. CI lints all contracts and builds the touched images twice.
 4. After merge, push the tag `<image>/v0.1.0`.
@@ -37,6 +39,7 @@ Ask the user for clarification only when the intended image, behavior, or compat
 - Build only through `make`; `build`, `digest`, `load`, and `lint` are invoked as `make ... IMAGE=<image>`.
 - BuildKit is pinned by digest and build timestamps are stripped. A digest change without an input change is a bug, not noise.
 - Pull requests lint every `image.yaml` and build each changed image twice; the resulting digests must match before setting `reproducible: true`.
+- An image that sets `scan: <severity>` in `image.yaml` fails its build when Grype finds a vulnerability at or above that severity (`make scan IMAGE=<image>`).
 
 ## Release workflow
 
