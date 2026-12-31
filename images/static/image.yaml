@@ -1,0 +1,15 @@
+# Per-image contract: the Makefile and both workflows read only this file, so a
+# new image needs nothing outside its own directory.
+name: static
+description: Non-root runtime base for statically linked binaries (CA certificates, tzdata), built with apko from Wolfi
+# apko: built from apko.yaml and apko.lock.json instead of a Dockerfile.
+builder: apko
+platforms:
+  - linux/amd64
+  - linux/arm64
+# true: the PR job builds twice and fails if the two digests differ. The lock
+# file pins every package by URL and checksum.
+reproducible: true
+# CI fails the build when Grype finds a vulnerability at or above this severity.
+scan: high
+consumers: []
